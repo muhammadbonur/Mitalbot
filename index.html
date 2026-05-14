@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MITAL Online Sales Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4A017;
+    --gold-light: #F5C842;
+    --gold-dark: #A07810;
+    --dark: #0A0A0F;
+    --dark2: #13131A;
+    --dark3: #1C1C28;
+    --dark4: #252535;
+    --text: #E8E8F0;
+    --text-dim: #8888AA;
+    --accent: #4A90E2;
+    --success: #27AE60;
+    --danger: #E74C3C;
+    --warning: #F39C12;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--dark2); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+  /* ===== LAYOUT ===== */
+  #app { display: flex; flex-direction: column; min-height: 100vh; }
+
+  /* ===== AUTH SCREEN ===== */
+  #auth-screen {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 30% 50%, #1a1a2e 0%, var(--dark) 70%);
+    position: relative; overflow: hidden;
+  }
+  #auth-screen::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4A017' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .auth-box {
+    background: var(--dark2);
+    border: 1px solid rgba(212, 160, 23, 0.2);
+    border-radius: 20px;
+    padding: 50px 45px;
+    width: 420px;
+    max-width: 95vw;
+    position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(212,160,23,0.1);
+    animation: fadeUp 0.6s ease;
+  }
+  @keyframes fadeUp { from { opacity:0; transform: translateY(30px); } to { opacity:1; transform: translateY(0); } }
+  .auth-logo {
+    text-align: center; margin-bottom: 35px;
+  }
+  .auth-logo .logo-icon {
+    width: 70px; height: 70px; background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    border-radius: 18px; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 32px; margin-bottom: 15px;
+    box-shadow: 0 10px 30px rgba(212,160,23,0.3);
+  }
+  .auth-logo h1 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--gold); letter-spacing: 1px; }
+  .auth-logo p { color: var(--text-dim); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+  .auth-tabs { display: flex; background: var(--dark3); border-radius: 12px; padding: 4px; margin-bottom: 28px; }
+  .auth-tab {
+    flex: 1; padding: 10px; text-align: center; border-radius: 9px;
+    cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-dim);
+    transition: all 0.3s;
+  }
+  .auth-tab.active { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: var(--dark); }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 12px; color: var(--text-dim); margin-bottom: 8px; letter-spacing: 0.5px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; background: var(--dark3); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px; padding: 13px 16px; color: var(--text);
+    font-family: 'Montserrat', sans-serif; font-size: 14px; outline: none;
+    transition: border-color 0.3s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212,160,23,0.1);
+  }
+  .btn-primary {
+    width: 100%; padding: 14px; background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    border: none; border-radius: 10px; color: var(--dark); font-weight: 700;
+    font-family: 'Montserrat', sans-serif; font-size: 15px; cursor: pointer;
+    transition: all 0.3s; letter-spacing: 0.5px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(212,160,23,0.4); }
+  .btn-primary:active { transform: translateY(0); }
+
+  /* ===== HEADER ===== */
+  header {
+    background: var(--dark2);
+    border-bottom: 1px solid rgba(212,160,23,0.15);
+    padding: 0 30px;
+    height: 65px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+  .header-logo { display: flex; align-items: center; gap: 12px; }
+  .header-logo .logo-sm {
+    width: 40px; height: 40px; background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .header-logo span { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--gold); }
+  .header-nav { display: flex; gap: 5px; }
+  .nav-btn {
+    padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px;
+    font-weight: 500; border: none; background: transparent; color: var(--text-dim);
+    font-family: 'Montserrat', sans-serif; transition: all 0.3s; display: flex;
+    align-items: center; gap: 7px;
+  }
+  .nav-btn:hover { background: var(--dark3); color: var(--text); }
+  .nav-btn.active { background: rgba(212,160,23,0.15); color: var(--gold); }
+  .header-user { display: flex; align-items: center; gap: 12px; }
+  .user-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: var(--dark); cursor: pointer;
+  }
+  .user-name { font-size: 13px; font-weight: 600; }
+  .badge-admin {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--dark); font-size: 10px; font-weight: 700; padding: 2px 8px;
+    border-radius: 20px; letter-spacing: 0.5px;
+  }
+
+  /* ===== MAIN LAYOUT ===== */
+  .main-layout { display: flex; flex: 1; }
+  .sidebar {
+    width: 250px; background: var(--dark2); border-right: 1px solid rgba(212,160,23,0.1);
+    padding: 20px 15px; flex-shrink: 0; overflow-y: auto;
+  }
+  .sidebar-section { margin-bottom: 25px; }
+  .sidebar-label {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-dim); padding: 0 10px; margin-bottom: 8px;
+  }
+  .sidebar-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 12px; border-radius: 10px; cursor: pointer;
+    font-size: 13px; color: var(--text-dim); transition: all 0.3s;
+    margin-bottom: 2px;
+  }
+  .sidebar-item:hover { background: var(--dark3); color: var(--text); }
+  .sidebar-item.active { background: rgba(212,160,23,0.15); color: var(--gold); }
+  .sidebar-item .icon { font-size: 16px; width: 20px; text-align: center; }
+  .content-area {
+    flex: 1; padding: 30px; overflow-y: auto;
+    max-height: calc(100vh - 65px);
+  }
+
+  /* ===== DASHBOARD ===== */
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; margin-bottom: 8px;
+  }
+  .page-subtitle { color: var(--text-dim); font-size: 14px; margin-bottom: 30px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-bottom: 30px; }
+  .stat-card {
+    background: var(--dark2); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 15px; padding: 22px; position: relative; overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .stat-card:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0,0,0,0.3); }
+  .stat-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .stat-icon { font-size: 28px; margin-bottom: 12px; }
+  .stat-value { font-size: 32px; font-weight: 800; color: var(--gold); }
+  .stat-label { font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+  .stat-trend { font-size: 11px; color: var(--success); margin-top: 6px; }
+
+  /* ===== GRID SECTIONS ===== */
+  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .section-title { font-size: 18px; font-weight: 700; }
+  .btn-sm {
+    padding: 8px 16px; border-radius: 8px; border: 1px solid var(--gold);
+    background: transparent; color: var(--gold); font-size: 12px; font-weight: 600;
+    cursor: pointer; font-family: 'Montserrat', sans-serif; transition: all 0.3s;
+  }
+  .btn-sm:hover { background: var(--gold); color: var(--dark); }
+  .btn-danger { border-color: var(--danger); color: var(--danger); }
+  .btn-danger:hover { background: var(--danger); color: white; }
+  .btn-success { border-color: var(--success); color: var(--success); }
+  .btn-success:hover { background: var(--success); color: white; }
+
+  /* ===== COURSE CARDS ===== */
+  .courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .course-card {
+    background: var(--dark2); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px; overflow: hidden; transition: all 0.3s; cursor: pointer;
+  }
+  .course-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); border-color: rgba(212,160,23,0.3); }
+  .course-thumb {
+    height: 160px; background: linear-gradient(135deg, var(--dark3), var(--dark4));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 50px; position: relative; overflow: hidden;
+  }
+  .course-thumb .thumb-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(212,160,23,0.1), rgba(74,144,226,0.1));
+  }
+  .course-badge {
+    position: absolute; top: 12px; right: 12px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--dark); font-size: 10px; font-weight: 700; padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .course-body { padding: 18px; }
+  .course-cat { font-size: 11px; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+  .course-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; line-height: 1.4; }
+  .course-desc { font-size: 13px; color: var(--text-dim); margin-bottom: 15px; line-height: 1.6; }
+  .course-meta { display: flex; gap: 15px; align-items: center; }
+  .meta-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-dim); }
+  .progress-bar { background: var(--dark3); border-radius: 4px; height: 6px; margin-top: 12px; }
+  .progress-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); transition: width 0.5s ease; }
+
+  /* ===== LESSON VIEW ===== */
+  .lesson-layout { display: grid; grid-template-columns: 1fr 320px; gap: 25px; }
+  .video-container {
+    background: var(--dark2); border-radius: 16px; aspect-ratio: 16/9;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(255,255,255,0.06); font-size: 60px; position: relative; overflow: hidden;
+  }
+  .video-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(212,160,23,0.05), rgba(74,144,226,0.05));
+  }
+  .play-btn {
+    position: absolute; width: 70px; height: 70px; background: rgba(212,160,23,0.9);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 24px; cursor: pointer; transition: all 0.3s;
+    box-shadow: 0 0 30px rgba(212,160,23,0.4);
+  }
+  .play-btn:hover { transform: scale(1.1); background: var(--gold); }
+  .lessons-list { background: var(--dark2); border-radius: 16px; padding: 20px; border: 1px solid rgba(255,255,255,0.06); }
+  .lesson-item {
+    display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 10px;
+    cursor: pointer; transition: all 0.3s; margin-bottom: 6px;
+  }
+  .lesson-item:hover { background: var(--dark3); }
+  .lesson-item.active { background: rgba(212,160,23,0.1); border: 1px solid rgba(212,160,23,0.3); }
+  .lesson-num {
+    width: 28px; height: 28px; border-radius: 50%; background: var(--dark3);
+    display: flex; align-items: center; justify-content: center; font-size: 11px;
+    font-weight: 700; flex-shrink: 0;
+  }
+  .lesson-item.completed .lesson-num { background: var(--success); color: white; }
+  .lesson-info { flex: 1; }
+  .lesson-name { font-size: 13px; font-weight: 600; }
+  .lesson-dur { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+
+  /* ===== TEST/QUIZ ===== */
+  .quiz-container { max-width: 700px; margin: 0 auto; }
+  .quiz-header {
+    background: var(--dark2); border-radius: 16px; padding: 25px; margin-bottom: 25px;
+    border: 1px solid rgba(212,160,23,0.2);
+  }
+  .quiz-progress { display: flex; gap: 6px; margin: 15px 0; }
+  .quiz-dot {
+    flex: 1; height: 4px; border-radius: 2px; background: var(--dark3);
+  }
+  .quiz-dot.done { background: var(--gold); }
+  .quiz-dot.current { background: var(--gold-light); }
+  .question-card {
+    background: var(--dark2); border-radius: 16px; padding: 30px;
+    border: 1px solid rgba(255,255,255,0.06); margin-bottom: 20px;
+  }
+  .question-num { font-size: 11px; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; }
+  .question-text { font-size: 18px; font-weight: 600; margin-bottom: 24px; line-height: 1.5; }
+  .answer-option {
+    display: flex; align-items: center; gap: 14px; padding: 14px 18px;
+    background: var(--dark3); border: 2px solid transparent; border-radius: 12px;
+    cursor: pointer; margin-bottom: 10px; transition: all 0.3s;
+    font-size: 14px;
+  }
+  .answer-option:hover { border-color: rgba(212,160,23,0.4); background: var(--dark4); }
+  .answer-option.selected { border-color: var(--gold); background: rgba(212,160,23,0.1); }
+  .answer-option.correct { border-color: var(--success); background: rgba(39,174,96,0.1); }
+  .answer-option.wrong { border-color: var(--danger); background: rgba(231,76,60,0.1); }
+  .answer-letter {
+    width: 30px; height: 30px; border-radius: 50%; background: var(--dark4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; flex-shrink: 0;
+  }
+
+  /* ===== CERTIFICATE ===== */
+  .cert-container {
+    background: linear-gradient(135deg, #1a1500, #0f0f00, #1a1000);
+    border: 2px solid var(--gold);
+    border-radius: 20px; padding: 50px 60px; text-align: center;
+    position: relative; overflow: hidden; max-width: 700px; margin: 0 auto;
+  }
+  .cert-container::before {
+    content: ''; position: absolute; inset: 10px;
+    border: 1px solid rgba(212,160,23,0.3); border-radius: 15px; pointer-events: none;
+  }
+  .cert-seal {
+    width: 80px; height: 80px; background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 35px; margin-bottom: 20px;
+    box-shadow: 0 0 30px rgba(212,160,23,0.5);
+  }
+  .cert-title { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--text-dim); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 10px; }
+  .cert-name { font-family: 'Playfair Display', serif; font-size: 36px; color: var(--gold); margin-bottom: 15px; }
+  .cert-text { font-size: 14px; color: var(--text-dim); max-width: 450px; margin: 0 auto 20px; line-height: 1.7; }
+  .cert-course { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 25px; }
+  .cert-footer { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 30px; }
+  .cert-sig { text-align: center; }
+  .cert-sig-line { width: 150px; height: 1px; background: var(--gold); margin: 0 auto 8px; }
+  .cert-sig-name { font-size: 12px; color: var(--text-dim); }
+
+  /* ===== PROFILE ===== */
+  .profile-hero {
+    background: var(--dark2); border-radius: 20px; padding: 35px;
+    display: flex; gap: 30px; align-items: center; margin-bottom: 25px;
+    border: 1px solid rgba(212,160,23,0.15);
+    position: relative; overflow: hidden;
+  }
+  .profile-hero::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--accent), var(--gold));
+  }
+  .profile-avatar-lg {
+    width: 90px; height: 90px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; font-weight: 700; color: var(--dark); flex-shrink: 0;
+    box-shadow: 0 0 30px rgba(212,160,23,0.3);
+  }
+  .profile-info h2 { font-size: 24px; font-weight: 700; margin-bottom: 5px; }
+  .profile-info p { color: var(--text-dim); font-size: 14px; margin-bottom: 12px; }
+  .profile-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag {
+    background: var(--dark3); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px; padding: 4px 12px; font-size: 11px; color: var(--text-dim);
+  }
+  .tag.gold { border-color: rgba(212,160,23,0.4); color: var(--gold); background: rgba(212,160,23,0.08); }
+  .profile-stats { display: flex; gap: 25px; margin-top: 15px; }
+  .pstat { text-align: center; }
+  .pstat-val { font-size: 22px; font-weight: 800; color: var(--gold); }
+  .pstat-label { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+
+  /* ===== LEADERBOARD ===== */
+  .lead-item {
+    display: flex; align-items: center; gap: 15px;
+    padding: 14px 18px; background: var(--dark2); border-radius: 12px;
+    margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.04);
+    transition: all 0.3s;
+  }
+  .lead-item:hover { border-color: rgba(212,160,23,0.2); }
+  .lead-rank {
+    width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-size: 13px; font-weight: 800; flex-shrink: 0;
+  }
+  .rank-1 { background: linear-gradient(135deg, #FFD700, #FFA500); color: var(--dark); }
+  .rank-2 { background: linear-gradient(135deg, #C0C0C0, #A0A0A0); color: var(--dark); }
+  .rank-3 { background: linear-gradient(135deg, #CD7F32, #A0522D); color: white; }
+  .rank-other { background: var(--dark3); color: var(--text-dim); }
+  .lead-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #2c6eb5);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .lead-name { flex: 1; font-size: 14px; font-weight: 600; }
+  .lead-score { font-size: 16px; font-weight: 800; color: var(--gold); }
+  .lead-pts { font-size: 11px; color: var(--text-dim); }
+
+  /* ===== ADMIN PANEL ===== */
+  .admin-tabs { display: flex; gap: 5px; margin-bottom: 25px; flex-wrap: wrap; }
+  .admin-tab {
+    padding: 9px 18px; border-radius: 8px; cursor: pointer; font-size: 13px;
+    font-weight: 600; border: 1px solid rgba(255,255,255,0.08);
+    background: var(--dark2); color: var(--text-dim); transition: all 0.3s;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .admin-tab.active { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: var(--dark); border-color: transparent; }
+  .admin-tab:hover:not(.active) { border-color: rgba(212,160,23,0.3); color: var(--text); }
+
+  /* ===== TABLE ===== */
+  .data-table { width: 100%; border-collapse: collapse; }
+  .data-table th {
+    text-align: left; padding: 12px 16px; font-size: 11px; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--text-dim); border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .data-table td { padding: 14px 16px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.03); }
+  .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600;
+  }
+  .status-active { background: rgba(39,174,96,0.15); color: var(--success); }
+  .status-inactive { background: rgba(231,76,60,0.15); color: var(--danger); }
+  .status-pending { background: rgba(243,156,18,0.15); color: var(--warning); }
+
+  /* ===== FORM BUILDER ===== */
+  .form-section {
+    background: var(--dark2); border-radius: 16px; padding: 25px;
+    border: 1px solid rgba(255,255,255,0.06); margin-bottom: 20px;
+  }
+  .form-section-title { font-size: 14px; font-weight: 700; margin-bottom: 18px; color: var(--gold); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+  .file-upload {
+    border: 2px dashed rgba(212,160,23,0.3); border-radius: 12px; padding: 30px;
+    text-align: center; cursor: pointer; transition: all 0.3s;
+  }
+  .file-upload:hover { border-color: var(--gold); background: rgba(212,160,23,0.05); }
+  .file-upload .upload-icon { font-size: 35px; margin-bottom: 10px; }
+  .file-upload p { color: var(--text-dim); font-size: 13px; }
+  .file-upload span { color: var(--gold); font-weight: 600; }
+
+  /* ===== NOTIFICATION ===== */
+  .notif {
+    position: fixed; bottom: 25px; right: 25px; z-index: 1000;
+    background: var(--dark2); border: 1px solid var(--gold);
+    border-radius: 12px; padding: 15px 20px; max-width: 320px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    animation: slideIn 0.4s ease, fadeOut 0.4s ease 2.6s forwards;
+    display: flex; align-items: center; gap: 12px;
+  }
+  @keyframes slideIn { from { transform: translateX(100px); opacity:0; } to { transform: translateX(0); opacity:1; } }
+  @keyframes fadeOut { to { opacity: 0; transform: translateX(100px); } }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 200;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.3s ease;
+  }
+  @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+  .modal-box {
+    background: var(--dark2); border-radius: 20px; padding: 35px;
+    max-width: 600px; width: 100%; border: 1px solid rgba(212,160,23,0.2);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    animation: fadeUp 0.4s ease;
+  }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+  .modal-title { font-size: 20px; font-weight: 700; }
+  .modal-close { background: var(--dark3); border: none; color: var(--text-dim); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 16px; transition: all 0.3s; }
+  .modal-close:hover { background: var(--danger); color: white; }
+
+  /* ===== UTILS ===== */
+  .hidden { display: none !important; }
+  .text-gold { color: var(--gold); }
+  .text-dim { color: var(--text-dim); }
+  .text-success { color: var(--success); }
+  .text-danger { color: var(--danger); }
+  .divider { height: 1px; background: rgba(255,255,255,0.06); margin: 20px 0; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .card {
+    background: var(--dark2); border-radius: 15px; padding: 22px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .mt-3 { margin-top: 12px; }
+  .mb-3 { margin-bottom: 12px; }
+  .flex { display: flex; }
+  .gap-2 { gap: 8px; }
+  .gap-3 { gap: 12px; }
+  .items-center { align-items: center; }
+  .justify-between { justify-content: space-between; }
+  .flex-wrap { flex-wrap: wrap; }
+
+  /* ===== CONFETTI ===== */
+  .confetti-piece {
+    position: fixed; width: 8px; height: 8px; top: -10px;
+    animation: confettiFall 3s linear forwards;
+    z-index: 999; pointer-events: none;
+  }
+  @keyframes confettiFall {
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  @media (max-width: 768px) {
+    .sidebar { display: none; }
+    .lesson-layout { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .cert-footer { flex-direction: column; gap: 20px; align-items: center; }
+    .profile-hero { flex-direction: column; text-align: center; }
+    header { padding: 0 15px; }
+    .header-nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="app">
+
+<!-- ===== AUTH SCREEN ===== -->
+<div id="auth-screen">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <div class="logo-icon">🏆</div>
+      <h1>MITAL Academy</h1>
+      <p>Online Sales Training Platform</p>
+    </div>
+    <div class="auth-tabs">
+      <div class="auth-tab active" onclick="switchAuthTab('login')">Kirish</div>
+      <div class="auth-tab" onclick="switchAuthTab('register')">Ro'yxatdan o'tish</div>
+    </div>
+    <div id="login-form">
+      <div class="form-group">
+        <label>Email yoki login</label>
+        <input type="text" id="login-email" placeholder="admin@mital.uz">
+      </div>
+      <div class="form-group">
+        <label>Parol</label>
+        <input type="password" id="login-pass" placeholder="••••••••">
+      </div>
+      <button class="btn-primary" onclick="doLogin()">Kirish →</button>
+      <p style="text-align:center;margin-top:15px;font-size:12px;color:var(--text-dim)">
+        Admin: admin@mital.uz / admin123<br>Agent: agent@mital.uz / agent123
+      </p>
+    </div>
+    <div id="register-form" class="hidden">
+      <div class="form-row">
+        <div class="form-group"><label>Ism</label><input type="text" id="reg-fname" placeholder="Ism"></div>
+        <div class="form-group"><label>Familiya</label><input type="text" id="reg-lname" placeholder="Familiya"></div>
+      </div>
+      <div class="form-group"><label>Email</label><input type="email" id="reg-email" placeholder="email@example.com"></div>
+      <div class="form-group"><label>Telefon</label><input type="tel" id="reg-phone" placeholder="+998 90 123 4567"></div>
+      <div class="form-group"><label>Parol</label><input type="password" id="reg-pass" placeholder="••••••••"></div>
+      <button class="btn-primary" onclick="doRegister()">Ro'yxatdan o'tish →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div id="main-app" class="hidden" style="display:flex;flex-direction:column;min-height:100vh;">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-logo">
+      <div class="logo-sm">🏆</div>
+      <span>MITAL Academy</span>
+    </div>
+    <div class="header-nav">
+      <button class="nav-btn active" onclick="showPage('dashboard')" id="nav-dashboard">🏠 Bosh sahifa</button>
+      <button class="nav-btn" onclick="showPage('courses')" id="nav-courses">📚 Kurslar</button>
+      <button class="nav-btn" onclick="showPage('quizzes')" id="nav-quizzes">✏️ Testlar</button>
+      <button class="nav-btn" onclick="showPage('leaderboard')" id="nav-leaderboard">🏅 Reyting</button>
+      <button class="nav-btn" onclick="showPage('certificates')" id="nav-certificates">🎓 Sertifikatlar</button>
+      <button class="nav-btn" id="nav-admin" onclick="showPage('admin')">⚙️ Admin</button>
+    </div>
+    <div class="header-user">
+      <div>
+        <div class="user-name" id="header-username">-</div>
+        <div style="text-align:right" id="header-badge"></div>
+      </div>
+      <div class="user-avatar" onclick="showPage('profile')" id="header-avatar">A</div>
+      <button class="nav-btn" onclick="doLogout()" style="font-size:16px">🚪</button>
+    </div>
+  </header>
+
+  <div class="main-layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Asosiy</div>
+        <div class="sidebar-item active" onclick="showPage('dashboard')"><span class="icon">🏠</span> Dashboard</div>
+        <div class="sidebar-item" onclick="showPage('courses')"><span class="icon">📚</span> Kurslar</div>
+        <div class="sidebar-item" onclick="showPage('quizzes')"><span class="icon">✏️</span> Testlar</div>
+        <div class="sidebar-item" onclick="showPage('leaderboard')"><span class="icon">🏅</span> Reyting</div>
+        <div class="sidebar-item" onclick="showPage('certificates')"><span class="icon">🎓</span> Sertifikatlar</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Profil</div>
+        <div class="sidebar-item" onclick="showPage('profile')"><span class="icon">👤</span> Mening profilim</div>
+        <div class="sidebar-item" onclick="showPage('progress')"><span class="icon">📈</span> Taraqqiyot</div>
+      </div>
+      <div class="sidebar-section" id="admin-sidebar-section">
+        <div class="sidebar-label">Admin</div>
+        <div class="sidebar-item" onclick="showPage('admin')"><span class="icon">⚙️</span> Admin panel</div>
+      </div>
+      <div class="divider"></div>
+      <div class="sidebar-item" onclick="doLogout()"><span class="icon">🚪</span> Chiqish</div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content-area">
+
+      <!-- DASHBOARD -->
+      <div id="page-dashboard">
+        <div class="page-title" id="dash-greeting">Xush kelibsiz! 👋</div>
+        <div class="page-subtitle" id="dash-subtitle">Bugun ham yangi bilim oling!</div>
+        <div class="stats-grid" id="dash-stats"></div>
+        <div class="section-header">
+          <div class="section-title">📚 Davom etayotgan kurslar</div>
+          <button class="btn-sm" onclick="showPage('courses')">Barchasi →</button>
+        </div>
+        <div class="courses-grid" id="dash-courses"></div>
+        <br>
+        <div class="grid-2">
+          <div>
+            <div class="section-header"><div class="section-title">🏅 Top agentlar</div></div>
+            <div id="dash-leaderboard"></div>
+          </div>
+          <div>
+            <div class="section-header"><div class="section-title">📊 Faollik</div></div>
+            <div class="card">
+              <div id="dash-activity"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSES -->
+      <div id="page-courses" class="hidden">
+        <div class="page-title">📚 Barcha kurslar</div>
+        <div class="page-subtitle">O'z bilimingizni oshiring va sertifikat oling</div>
+        <div style="display:flex;gap:10px;margin-bottom:25px;flex-wrap:wrap">
+          <button class="btn-sm" onclick="filterCourses('all')" id="filter-all" style="background:var(--gold);color:var(--dark);border-color:var(--gold)">Barchasi</button>
+          <button class="btn-sm" onclick="filterCourses('sales')">Sotish</button>
+          <button class="btn-sm" onclick="filterCourses('psychology')">Psixologiya</button>
+          <button class="btn-sm" onclick="filterCourses('marketing')">Marketing</button>
+          <button class="btn-sm" onclick="filterCourses('management')">Menejment</button>
+        </div>
+        <div class="courses-grid" id="courses-grid"></div>
+      </div>
+
+      <!-- LESSON VIEW -->
+      <div id="page-lesson" class="hidden">
+        <button class="btn-sm" onclick="showPage('courses')" style="margin-bottom:20px">← Orqaga</button>
+        <div class="lesson-layout" id="lesson-content"></div>
+      </div>
+
+      <!-- QUIZZES -->
+      <div id="page-quizzes" class="hidden">
+        <div class="page-title">✏️ Testlar va Viktorinalar</div>
+        <div class="page-subtitle">Bilimingizni sinab ko'ring</div>
+        <div class="courses-grid" id="quiz-list"></div>
+      </div>
+
+      <!-- QUIZ ACTIVE -->
+      <div id="page-quiz-active" class="hidden">
+        <div class="quiz-container" id="quiz-container"></div>
+      </div>
+
+      <!-- LEADERBOARD -->
+      <div id="page-leaderboard" class="hidden">
+        <div class="page-title">🏅 Reyting jadvali</div>
+        <div class="page-subtitle">Eng yaxshi agentlar</div>
+        <div id="leaderboard-list"></div>
+      </div>
+
+      <!-- CERTIFICATES -->
+      <div id="page-certificates" class="hidden">
+        <div class="page-title">🎓 Sertifikatlar</div>
+        <div class="page-subtitle">Tabriklash! Quyidagi kurslarni tugatdingiz</div>
+        <div id="certificates-list" style="display:grid;gap:20px"></div>
+      </div>
+
+      <!-- PROFILE -->
+      <div id="page-profile" class="hidden">
+        <div id="profile-content"></div>
+      </div>
+
+      <!-- PROGRESS -->
+      <div id="page-progress" class="hidden">
+        <div class="page-title">📈 Mening taraqqiyotim</div>
+        <div class="page-subtitle">Haftalik va oylik ko'rsatkichlar</div>
+        <div id="progress-content"></div>
+      </div>
+
+      <!-- ADMIN -->
+      <div id="page-admin" class="hidden">
+        <div class="page-title">⚙️ Admin Panel</div>
+        <div class="page-subtitle">Platformani boshqarish</div>
+        <div class="admin-tabs">
+          <button class="admin-tab active" onclick="switchAdminTab('users')">👥 Agentlar</button>
+          <button class="admin-tab" onclick="switchAdminTab('courses')">📚 Kurslar</button>
+          <button class="admin-tab" onclick="switchAdminTab('quizzes')">✏️ Testlar</button>
+          <button class="admin-tab" onclick="switchAdminTab('stats')">📊 Statistika</button>
+          <button class="admin-tab" onclick="switchAdminTab('settings')">🔧 Sozlamalar</button>
+        </div>
+        <div id="admin-content"></div>
+      </div>
+
+    </div><!-- end content-area -->
+  </div><!-- end main-layout -->
+</div><!-- end main-app -->
+
+</div><!-- end app -->
+
+<!-- MODAL -->
+<div id="modal" class="modal-overlay hidden" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Modal</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DATA STORE
+// ============================================================
+const DB = {
+  users: [
+    { id:1, email:'admin@mital.uz', pass:'admin123', name:'Mital Admin', role:'admin', phone:'+998901234567', avatar:'MA', points:9999, joined:'2024-01-01', completedCourses:[1,2], completedQuizzes:{1:95, 2:88} },
+    { id:2, email:'agent@mital.uz', pass:'agent123', name:'Aziz Karimov', role:'agent', phone:'+998909876543', avatar:'AK', points:1250, joined:'2024-06-15', completedCourses:[1], completedQuizzes:{1:82} },
+    { id:3, email:'jasur@mital.uz', pass:'agent123', name:'Jasur Toshmatov', role:'agent', phone:'+998997654321', avatar:'JT', points:2100, joined:'2024-05-10', completedCourses:[1,2], completedQuizzes:{1:91, 2:76} },
+    { id:4, email:'nilufar@mital.uz', pass:'agent123', name:'Nilufar Yusupova', role:'agent', phone:'+998901111111', avatar:'NY', points:1850, joined:'2024-07-01', completedCourses:[1], completedQuizzes:{1:87} },
+    { id:5, email:'sherzod@mital.uz', pass:'agent123', name:'Sherzod Raximov', role:'agent', phone:'+998912222222', avatar:'SR', points:3200, joined:'2024-04-20', completedCourses:[1,2,3], completedQuizzes:{1:95, 2:90, 3:88} },
+  ],
+  courses: [
+    {
+      id:1, title:"Savdo Asoslari", category:"sales", icon:"🎯", badge:"Boshlang'ich",
+      desc:"Sotish san'atining asosiy tamoyillari va amaliy ko'nikmalar",
+      lessons:[
+        {id:1, title:"Sotishga kirish", dur:"15 daqiqa", type:"video", content:"Bu darsda sotishning asosiy tamoyillarini o'rganamiz. Mijoz bilan munosabat o'rnatish, ishonch yaratish va birinchi taassurot qoldirish haqida gaplashamiz.", video:"https://www.youtube.com/embed/dQw4w9WgXcQ"},
+        {id:2, title:"Mijoz psixologiyasi", dur:"20 daqiqa", type:"video", content:"Mijozning qaror qabul qilish jarayonini tushunish - eng muhim ko'nikmalardan biri. Ehtiyojlarni aniqlash, motivatsiya va xarid qilish sabablari.", video:""},
+        {id:3, title:"Ehtiyojni aniqlash", dur:"18 daqiqa", type:"video", content:"Savol berish texnikasi - SPIN va boshqa metodlar yordamida mijoz ehtiyojlarini aniq aniqlash yo'llari.", video:""},
+        {id:4, title:"Taklif tayyorlash", dur:"25 daqiqa", type:"text", content:"Mijozga mo'ljallangan, shaxsiylashtirilgan taklifni qanday tayyorlash kerak. Taklif strukturasi va muhim elementlar."},
+        {id:5, title:"E'tirozlarni bartaraf etish", dur:"22 daqiqa", type:"video", content:"'Qimmat', 'O'ylab ko'raman', 'Kerak emas' - bu e'tirozlarga qanday javob berish kerak?"},
+      ],
+      rating:4.8, students:128, duration:"100 daqiqa"
+    },
+    {
+      id:2, title:"Yuqori darajali muzokaralar", category:"sales", icon:"🤝", badge:"O'rta",
+      desc:"Professional muzokaralarda g'alaba qozonish strategiyalari",
+      lessons:[
+        {id:1, title:"Muzokaralarga tayyorgarlik", dur:"20 daqiqa", type:"video", content:"Muvaffaqiyatli muzokaraning 80% - bu tayyorgarlik. Nima o'rganish kerak, qanday tayyorlanish kerak."},
+        {id:2, title:"Bahoni himoya qilish", dur:"18 daqiqa", type:"video", content:"Narxni tushirmasdan, chegirmasiz buyurtmani yopish texnikasi. Qiymatni sotish."},
+        {id:3, title:"Win-Win strategiya", dur:"22 daqiqa", type:"text", content:"Ikkala tomon ham yutadigan bitim tuzish. Uzoq muddatli hamkorlik o'rnatish."},
+      ],
+      rating:4.9, students:95, duration:"60 daqiqa"
+    },
+    {
+      id:3, title:"Raqamli Marketing", category:"marketing", icon:"📱", badge:"Ilg'or",
+      desc:"Social media va online kanallar orqali savdoni oshirish",
+      lessons:[
+        {id:1, title:"Instagram savdo", dur:"25 daqiqa", type:"video", content:"Instagram'da professional profil yaratish va mijozlarni jalb qilish texnikasi."},
+        {id:2, title:"Telegram kanallar", dur:"20 daqiqa", type:"video", content:"Telegram orqali auditoriya yig'ish va savdoni avtomatlashtirish."},
+        {id:3, title:"Content marketing", dur:"30 daqiqa", type:"text", content:"Qiziqarli kontent yaratish va uni to'g'ri targetlash."},
+      ],
+      rating:4.7, students:75, duration:"75 daqiqa"
+    },
+    {
+      id:4, title:"Mijoz bilan ishlash psixologiyasi", category:"psychology", icon:"🧠", badge:"Muhim",
+      desc:"Mijoz xatti-harakatini tushunish va ta'sir o'tkazish usullari",
+      lessons:[
+        {id:1, title:"Qo'rquv va ishonch", dur:"20 daqiqa", type:"video", content:"Mijozlarning asosiy qo'rquvlari va ularni qanday engish mumkin."},
+        {id:2, title:"Hissiyotlar va qarorlar", dur:"22 daqiqa", type:"video", content:"Hissiyotlar xarid qilish qarorlariga qanday ta'sir qiladi."},
+      ],
+      rating:4.6, students:60, duration:"42 daqiqa"
+    },
+  ],
+  quizzes: [
+    {
+      id:1, title:"Savdo Asoslari Testi", courseId:1, icon:"🎯",
+      desc:"Savdo asoslari kursini qanchalik o'zlashtirganingizni tekshiring",
+      timeLimit:600, passingScore:70,
+      questions:[
+        { q:"Savdoda eng muhim ko'nikma nima?", opts:["Tez gapirish","Mijozni tinglash","Ko'p narx aytish","Tez yurish"], correct:1 },
+        { q:"SPIN savol texnikasida 'S' nimani anglatadi?", opts:["Savol","Situation (Holat)","Sotish","Sifat"], correct:1 },
+        { q:"Mijoz 'Qimmat' desa, birinchi nima qilish kerak?", opts:["Chegirma berish","Bahoni tushirish","Qiymatni tushuntirish","XayrlaShish"], correct:2 },
+        { q:"Birinchi uchrashuvda eng muhim narsa nima?", opts:["Mahsulotni taqdim etish","Ishonch o'rnatish","Narxni aytish","Shartnoma imzolash"], correct:1 },
+        { q:"'Warm call' nima?", opts:["Issiq iqlimda qo'ng'iroq","Oldindan tanish mijozga qo'ng'iroq","Qo'ng'iroqdan oldin isitish","Tez gapirish"], correct:1 },
+      ]
+    },
+    {
+      id:2, title:"Muzokaralar Sanati", courseId:2, icon:"🤝",
+      desc:"Muzokaralar kursidan olingan bilimlarni sinash",
+      timeLimit:480, passingScore:75,
+      questions:[
+        { q:"Muzokarada eng yaxshi natijaga erishish uchun nima kerak?", opts:["Ko'proq gapirish","Yaxshi tayyorgarlik","Tajovuzkorlik","Sukut saqlash"], correct:1 },
+        { q:"BATNA nima?", opts:["Savdo taktikasi","Muqobil bitimning eng yaxshi varianti","Muzokarachilik sertifikati","Shartnoma turi"], correct:1 },
+        { q:"Win-Win strategiyaning mohiyati nima?", opts:["Faqat o'zim yutaman","Ikkala tomon ham yutadi","Bir tomoni yutqazadi","Hech kim yutmaydi"], correct:1 },
+        { q:"Muzokarada sukut (pauza) qachon foydali?", opts:["Hech qachon","Taklif qilgandan so'ng","Boshida","Oxirida"], correct:1 },
+      ]
+    },
+    {
+      id:3, title:"Marketing Viktorinasi", courseId:3, icon:"📱",
+      desc:"Raqamli marketing bo'yicha bilimingizni tekshiring",
+      timeLimit:360, passingScore:70,
+      questions:[
+        { q:"Instagram'da reach ni oshirish uchun eng muhim omil nima?", opts:["Ko'p follower","Sifatli kontent va muntazamlik","Ko'p hashtag","Pullik reklama"], correct:1 },
+        { q:"Telegram kanalda obunachini saqlab qolish uchun nima zarur?", opts:["Har kuni post","Qiziqarli va foydali kontent","Reklama","Ko'p post"], correct:1 },
+        { q:"CTR nima?", opts:["Kontent turi","Click-Through Rate - bosish darajasi","Kanal to'g'ri ro'yxat","Reklama turi"], correct:1 },
+      ]
+    },
+  ],
+  announcements: [
+    { id:1, title:"Yangi kurs qo'shildi!", text:"'Mijoz bilan ishlash psixologiyasi' kursi platformaga qo'shildi. Hoziroq boshlang!", date:"2024-12-01", icon:"🆕" },
+    { id:2, title:"Oylik reyting yangilandi", text:"Dekabr oyi reytingi e'lon qilindi. Top 3 agent mukofotlanadi!", date:"2024-12-01", icon:"🏅" },
+    { id:3, title:"Yangi test qo'shildi", text:"Marketing bo'yicha yangi viktorina mavjud. Bilimingizni sinab ko'ring!", date:"2024-11-28", icon:"✏️" },
+  ]
+};
+
+// ============================================================
+// STATE
+// ============================================================
+let currentUser = null;
+let currentPage = 'dashboard';
+let currentCourse = null;
+let currentLesson = null;
+let currentQuiz = null;
+let quizAnswers = {};
+let quizTimer = null;
+let adminTab = 'users';
+let notification = null;
+
+// ============================================================
+// AUTH
+// ============================================================
+function switchAuthTab(tab) {
+  document.querySelectorAll('.auth-tab').forEach((el,i) => {
+    el.classList.toggle('active', (i===0&&tab==='login')||(i===1&&tab==='register'));
+  });
+  document.getElementById('login-form').classList.toggle('hidden', tab !== 'login');
+  document.getElementById('register-form').classList.toggle('hidden', tab !== 'register');
+}
+
+function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  const user = DB.users.find(u => u.email === email && u.pass === pass);
+  if (user) {
+    currentUser = user;
+    initApp();
+  } else {
+    showNotif('❌ Email yoki parol noto\'g\'ri!');
+  }
+}
+
+function doRegister() {
+  const fname = document.getElementById('reg-fname').value.trim();
+  const lname = document.getElementById('reg-lname').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const phone = document.getElementById('reg-phone').value.trim();
+  const pass = document.getElementById('reg-pass').value;
+  if (!fname||!lname||!email||!pass) { showNotif('❌ Barcha maydonlarni to\'ldiring!'); return; }
+  if (DB.users.find(u=>u.email===email)) { showNotif('❌ Bu email allaqachon ro\'yxatdan o\'tgan!'); return; }
+  const initials = fname[0].toUpperCase() + lname[0].toUpperCase();
+  const newUser = { id: DB.users.length+1, email, pass, name: fname+' '+lname, role:'agent', phone, avatar:initials, points:0, joined: new Date().toISOString().split('T')[0], completedCourses:[], completedQuizzes:{} };
+  DB.users.push(newUser);
+  currentUser = newUser;
+  initApp();
+  showNotif('✅ Muvaffaqiyatli ro\'yxatdan o\'tdingiz!');
+}
+
+function doLogout() {
+  currentUser = null;
+  document.getElementById('auth-screen').style.display = 'flex';
+  document.getElementById('main-app').style.display = 'none';
+  document.getElementById('main-app').classList.add('hidden');
+  document.getElementById('login-email').value = '';
+  document.getElementById('login-pass').value = '';
+}
+
+// ============================================================
+// APP INIT
+// ============================================================
+function initApp() {
+  document.getElementById('auth-screen').style.display = 'none';
+  const mainApp = document.getElementById('main-app');
+  mainApp.classList.remove('hidden');
+  mainApp.style.display = 'flex';
+
+  // Header
+  document.getElementById('header-username').textContent = currentUser.name;
+  document.getElementById('header-avatar').textContent = currentUser.avatar;
+  document.getElementById('header-badge').innerHTML = currentUser.role === 'admin' ?
+    '<span class="badge-admin">ADMIN</span>' : '';
+
+  // Admin nav
+  const adminNav = document.getElementById('nav-admin');
+  const adminSidebar = document.getElementById('admin-sidebar-section');
+  if (currentUser.role !== 'admin') {
+    adminNav.classList.add('hidden');
+    adminSidebar.classList.add('hidden');
+  } else {
+    adminNav.classList.remove('hidden');
+    adminSidebar.classList.remove('hidden');
+  }
+
+  showPage('dashboard');
+}
+
+// ============================================================
+// PAGE ROUTING
+// ============================================================
+function showPage(page) {
+  document.querySelectorAll('[id^="page-"]').forEach(el => el.classList.add('hidden'));
+  document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
+
+  currentPage = page;
+  const pageEl = document.getElementById('page-'+page);
+  if (pageEl) pageEl.classList.remove('hidden');
+
+  const navEl = document.getElementById('nav-'+page);
+  if (navEl) navEl.classList.add('active');
+
+  switch(page) {
+    case 'dashboard': renderDashboard(); break;
+    case 'courses': renderCourses(); break;
+    case 'quizzes': renderQuizzes(); break;
+    case 'leaderboard': renderLeaderboard(); break;
+    case 'certificates': renderCertificates(); break;
+    case 'profile': renderProfile(); break;
+    case 'progress': renderProgress(); break;
+    case 'admin': if(currentUser.role==='admin') renderAdmin(); break;
+  }
+  document.querySelector('.content-area').scrollTop = 0;
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function renderDashboard() {
+  const u = currentUser;
+  document.getElementById('dash-greeting').textContent = `Xush kelibsiz, ${u.name.split(' ')[0]}! 👋`;
+
+  const completed = u.completedCourses.length;
+  const inProgress = DB.courses.length - completed;
+  const quizCount = Object.keys(u.completedQuizzes).length;
+
+  document.getElementById('dash-stats').innerHTML = `
+    <div class="stat-card"><div class="stat-icon">📚</div><div class="stat-value">${DB.courses.length}</div><div class="stat-label">Jami kurslar</div></div>
+    <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-value">${completed}</div><div class="stat-label">Tugatilgan</div></div>
+    <div class="stat-card"><div class="stat-icon">🏆</div><div class="stat-value">${u.points}</div><div class="stat-label">Ball</div><div class="stat-trend">↑ Oshmoqda</div></div>
+    <div class="stat-card"><div class="stat-icon">✏️</div><div class="stat-value">${quizCount}</div><div class="stat-label">Testlar yakunlandi</div></div>
+  `;
+
+  // Recent courses
+  const recentCourses = DB.courses.slice(0,3);
+  document.getElementById('dash-courses').innerHTML = recentCourses.map(c => courseCardHTML(c)).join('');
+
+  // Top leaderboard
+  const sorted = [...DB.users].sort((a,b) => b.points - a.points).slice(0,3);
+  document.getElementById('dash-leaderboard').innerHTML = sorted.map((u,i) => `
+    <div class="lead-item">
+      <div class="lead-rank ${['rank-1','rank-2','rank-3'][i]}">${i+1}</div>
+      <div class="lead-avatar">${u.avatar}</div>
+      <div class="lead-name">${u.name}</div>
+      <div><div class="lead-score">${u.points}</div><div class="lead-pts">ball</div></div>
+    </div>
+  `).join('');
+
+  // Activity
+  document.getElementById('dash-activity').innerHTML = `
+    ${DB.announcements.map(a => `
+      <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:15px">
+        <span style="font-size:22px">${a.icon}</span>
+        <div><div style="font-weight:600;font-size:13px">${a.title}</div><div style="color:var(--text-dim);font-size:12px;margin-top:3px">${a.text}</div></div>
+      </div>
+    `).join('')}
+  `;
+}
+
+// ============================================================
+// COURSES
+// ============================================================
+function courseCardHTML(c) {
+  const completed = currentUser.completedCourses.includes(c.id);
+  const progress = completed ? 100 : (currentUser.completedCourses.includes(c.id) ? 100 : Math.floor(Math.random()*60));
+  return `
+    <div class="course-card" onclick="openCourse(${c.id})">
+      <div class="course-thumb">
+        <div class="thumb-overlay"></div>
+        <span style="position:relative;z-index:1;font-size:55px">${c.icon}</span>
+        <div class="course-badge">${c.badge}</div>
+        ${completed ? '<div style="position:absolute;bottom:10px;right:10px;background:var(--success);color:white;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700">✓ Tugatildi</div>' : ''}
+      </div>
+      <div class="course-body">
+        <div class="course-cat">${c.category}</div>
+        <div class="course-title">${c.title}</div>
+        <div class="course-desc">${c.desc}</div>
+        <div class="course-meta">
+          <div class="meta-item">⭐ ${c.rating}</div>
+          <div class="meta-item">👥 ${c.students} talaba</div>
+          <div class="meta-item">⏱ ${c.duration}</div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${completed?100:progress}%"></div></div>
+        <div style="font-size:11px;color:var(--text-dim);margin-top:5px">${completed?'100':progress}% bajarildi</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderCourses() {
+  document.getElementById('courses-grid').innerHTML = DB.courses.map(c => courseCardHTML(c)).join('');
+}
+
+function filterCourses(cat) {
+  document.querySelectorAll('#page-courses .btn-sm').forEach(b => {
+    b.style.background = 'transparent'; b.style.color = 'var(--gold)';
+  });
+  event.target.style.background = 'var(--gold)'; event.target.style.color = 'var(--dark)';
+  const filtered = cat === 'all' ? DB.courses : DB.courses.filter(c => c.category === cat);
+  document.getElementById('courses-grid').innerHTML = filtered.map(c => courseCardHTML(c)).join('');
+}
+
+function openCourse(id) {
+  currentCourse = DB.courses.find(c => c.id === id);
+  currentLesson = currentCourse.lessons[0];
+  renderLesson();
+  showPage('lesson');
+}
+
+function renderLesson() {
+  const c = currentCourse; const l = currentLesson;
+  document.getElementById('lesson-content').innerHTML = `
+    <div>
+      <h2 style="font-size:22px;margin-bottom:5px">${c.title}</h2>
+      <p style="color:var(--text-dim);font-size:14px;margin-bottom:20px">${c.desc}</p>
+      <div class="video-container">
+        <div class="video-overlay"></div>
+        ${l.video ? `<iframe src="${l.video}" style="position:absolute;inset:0;width:100%;height:100%;border:none;border-radius:16px" allowfullscreen></iframe>` :
+        `<div style="text-align:center;z-index:1;position:relative;padding:30px">
+          <div style="font-size:50px;margin-bottom:15px">📄</div>
+          <h3 style="margin-bottom:10px">${l.title}</h3>
+          <p style="color:var(--text-dim);font-size:14px;line-height:1.7;max-width:500px;margin:0 auto">${l.content}</p>
+        </div>`}
+        ${!l.video ? '' : ''}
+      </div>
+      <div style="background:var(--dark2);border-radius:16px;padding:25px;margin-top:20px;border:1px solid rgba(255,255,255,0.06)">
+        <h3 style="margin-bottom:12px">${l.title}</h3>
+        <p style="color:var(--text-dim);font-size:14px;line-height:1.7">${l.content}</p>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:20px">
+        <button class="btn-sm" onclick="completeCourse(${c.id})">✅ Kursni tugatdim</button>
+        <button class="btn-sm" onclick="showPage('quizzes')">✏️ Testga o'tish</button>
+      </div>
+    </div>
+    <div>
+      <div class="lessons-list">
+        <div style="font-weight:700;margin-bottom:15px;font-size:15px">📋 Darslar</div>
+        ${c.lessons.map((les,i) => `
+          <div class="lesson-item ${les.id===l.id?'active':''} ${currentUser.completedCourses.includes(c.id)?'completed':''}" onclick="openLesson(${les.id})">
+            <div class="lesson-num">${currentUser.completedCourses.includes(c.id)?'✓':(i+1)}</div>
+            <div class="lesson-info">
+              <div class="lesson-name">${les.title}</div>
+              <div class="lesson-dur">⏱ ${les.dur} · ${les.type==='video'?'🎥 Video':'📄 Matn'}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function openLesson(id) {
+  currentLesson = currentCourse.lessons.find(l => l.id === id);
+  renderLesson();
+}
+
+function completeCourse(id) {
+  if (!currentUser.completedCourses.includes(id)) {
+    currentUser.completedCourses.push(id);
+    currentUser.points += 500;
+    showNotif('🎉 Tabriklaymiz! Kurs tugatildi. +500 ball');
+    launchConfetti();
+  } else {
+    showNotif('✅ Bu kurs allaqachon tugatilgan!');
+  }
+}
+
+// ============================================================
+// QUIZZES
+// ============================================================
+function renderQuizzes() {
+  document.getElementById('quiz-list').innerHTML = DB.quizzes.map(q => `
+    <div class="course-card" onclick="startQuiz(${q.id})">
+      <div class="course-thumb">
+        <div class="thumb-overlay"></div>
+        <span style="position:relative;z-index:1;font-size:55px">${q.icon}</span>
+        ${currentUser.completedQuizzes[q.id] ? `<div class="course-badge">Natija: ${currentUser.completedQuizzes[q.id]}%</div>` : ''}
+      </div>
+      <div class="course-body">
+        <div class="course-cat">Test</div>
+        <div class="course-title">${q.title}</div>
+        <div class="course-desc">${q.desc}</div>
+        <div class="course-meta">
+          <div class="meta-item">❓ ${q.questions.length} savol</div>
+          <div class="meta-item">⏱ ${Math.floor(q.timeLimit/60)} daqiqa</div>
+          <div class="meta-item">✅ O'tish: ${q.passingScore}%</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function startQuiz(id) {
+  currentQuiz = DB.quizzes.find(q => q.id === id);
+  quizAnswers = {};
+  let current = 0;
+  if (quizTimer) clearInterval(quizTimer);
+  let timeLeft = currentQuiz.timeLimit;
+
+  function renderQuestion() {
+    const q = currentQuiz.questions[current];
+    const total = currentQuiz.questions.length;
+    document.getElementById('quiz-container').innerHTML = `
+      <div class="quiz-header">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div style="font-size:18px;font-weight:700">${currentQuiz.icon} ${currentQuiz.title}</div>
+          <div id="quiz-timer" style="background:var(--dark3);padding:8px 16px;border-radius:8px;font-weight:700;color:var(--gold)">⏱ ${formatTime(timeLeft)}</div>
+        </div>
+        <div style="font-size:13px;color:var(--text-dim)">Savol ${current+1} / ${total}</div>
+        <div class="quiz-progress">
+          ${currentQuiz.questions.map((_,i) => `<div class="quiz-dot ${i<current?'done':i===current?'current':''}"></div>`).join('')}
+        </div>
+      </div>
+      <div class="question-card">
+        <div class="question-num">Savol ${current+1}</div>
+        <div class="question-text">${q.q}</div>
+        ${q.opts.map((opt,i) => `
+          <div class="answer-option ${quizAnswers[current]===i?'selected':''}" onclick="selectAnswer(${i})">
+            <div class="answer-letter">${'ABCD'[i]}</div>
+            <span>${opt}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <button class="btn-sm" onclick="showPage('quizzes')" style="border-color:var(--danger);color:var(--danger)">✕ Bekor qilish</button>
+        <div style="display:flex;gap:10px">
+          ${current > 0 ? `<button class="btn-sm" onclick="prevQ()">← Oldingi</button>` : ''}
+          ${current < total-1 ? `<button class="btn-primary" style="width:auto;padding:10px 25px" onclick="nextQ()">Keyingi →</button>` :
+          `<button class="btn-primary" style="width:auto;padding:10px 25px" onclick="submitQuiz()">Yakunlash ✓</button>`}
+        </div>
+      </div>
+    `;
+  }
+
+  function nextQ() { if(quizAnswers[current]!==undefined) { current++; renderQuestion(); } else showNotif('❗ Javob tanlang!'); }
+  function prevQ() { current--; renderQuestion(); }
+  function selectAnswer(i) { quizAnswers[current] = i; renderQuestion(); }
+  window.nextQ = nextQ; window.prevQ = prevQ; window.selectAnswer = selectAnswer;
+
+  quizTimer = setInterval(() => {
+    timeLeft--;
+    const timerEl = document.getElementById('quiz-timer');
+    if (timerEl) timerEl.textContent = '⏱ ' + formatTime(timeLeft);
+    if (timeLeft <= 0) { clearInterval(quizTimer); submitQuiz(); }
+  }, 1000);
+
+  window.submitQuiz = function() {
+    clearInterval(quizTimer);
+    let correct = 0;
+    currentQuiz.questions.forEach((q,i) => { if (quizAnswers[i] === q.correct) correct++; });
+    const score = Math.round((correct / currentQuiz.questions.length) * 100);
+    const passed = score >= currentQuiz.passingScore;
+    currentUser.completedQuizzes[currentQuiz.id] = score;
+    currentUser.points += Math.round(score * 2);
+
+    document.getElementById('quiz-container').innerHTML = `
+      <div style="text-align:center;padding:40px">
+        <div style="font-size:80px;margin-bottom:20px">${passed?'🏆':'😔'}</div>
+        <h2 style="font-size:32px;font-weight:800;color:${passed?'var(--gold)':'var(--danger)'};margin-bottom:10px">${score}%</h2>
+        <p style="font-size:18px;margin-bottom:8px">${passed?'Tabriklaymiz! Siz o\'tdingiz! 🎉':'Afsuski, o\'ta olmadingiz'}</p>
+        <p style="color:var(--text-dim);margin-bottom:30px">${correct}/${currentQuiz.questions.length} to'g'ri javob</p>
+        <div class="stats-grid" style="max-width:400px;margin:0 auto 30px">
+          <div class="stat-card"><div class="stat-value">${score}%</div><div class="stat-label">Ball</div></div>
+          <div class="stat-card"><div class="stat-value">+${Math.round(score*2)}</div><div class="stat-label">Yangi ball</div></div>
+        </div>
+        ${passed ? `
+        <div style="margin-bottom:20px">
+          <button class="btn-primary" style="width:auto;padding:12px 30px" onclick="showPage('certificates')">🎓 Sertifikatni ko'rish</button>
+        </div>` : ''}
+        <div style="display:flex;gap:10px;justify-content:center">
+          <button class="btn-sm" onclick="startQuiz(${currentQuiz.id})">🔄 Qayta urinish</button>
+          <button class="btn-sm" onclick="showPage('quizzes')">← Testlarga qaytish</button>
+        </div>
+        <div style="margin-top:30px">
+          <h3 style="margin-bottom:15px">Javoblar tahlili:</h3>
+          ${currentQuiz.questions.map((q,i) => `
+            <div style="background:var(--dark2);border-radius:10px;padding:15px;margin-bottom:10px;text-align:left;border:1px solid rgba(${quizAnswers[i]===q.correct?'39,174,96':'231,76,60'},0.3)">
+              <div style="font-size:13px;font-weight:600;margin-bottom:8px">${i+1}. ${q.q}</div>
+              <div style="font-size:12px;color:${quizAnswers[i]===q.correct?'var(--success)':'var(--danger)'}">
+                Siz: ${quizAnswers[i]!==undefined?q.opts[quizAnswers[i]]:'Javob berilmadi'}
+                ${quizAnswers[i]!==q.correct?`<span style="color:var(--text-dim)"> → To'g'ri: ${q.opts[q.correct]}</span>`:'✓'}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+    if (passed) launchConfetti();
+  };
+
+  showPage('quiz-active');
+  renderQuestion();
+}
+
+function formatTime(s) { return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; }
+
+// ============================================================
+// LEADERBOARD
+// ============================================================
+function renderLeaderboard() {
+  const sorted = [...DB.users].sort((a,b) => b.points - a.points);
+  document.getElementById('leaderboard-list').innerHTML = sorted.map((u,i) => `
+    <div class="lead-item" style="${u.id===currentUser.id?'border-color:rgba(212,160,23,0.4);background:rgba(212,160,23,0.05)':''}">
+      <div class="lead-rank ${i===0?'rank-1':i===1?'rank-2':i===2?'rank-3':'rank-other'}">${i+1}</div>
+      <div class="lead-avatar" style="${u.id===currentUser.id?'background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--dark)':''}">${u.avatar}</div>
+      <div>
+        <div class="lead-name">${u.name} ${u.id===currentUser.id?'<span style="color:var(--gold);font-size:11px">(Siz)</span>':''}</div>
+        <div style="font-size:11px;color:var(--text-dim)">${u.completedCourses.length} kurs · ${Object.keys(u.completedQuizzes).length} test</div>
+      </div>
+      <div style="margin-left:auto;text-align:right">
+        <div class="lead-score">${u.points}</div>
+        <div class="lead-pts">ball</div>
+      </div>
+      ${i===0?'<span style="font-size:22px">🥇</span>':i===1?'<span style="font-size:22px">🥈</span>':i===2?'<span style="font-size:22px">🥉</span>':''}
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// CERTIFICATES
+// ============================================================
+function renderCertificates() {
+  const completed = currentUser.completedCourses;
+  if (completed.length === 0) {
+    document.getElementById('certificates-list').innerHTML = `
+      <div style="text-align:center;padding:60px">
+        <div style="font-size:60px;margin-bottom:20px">🎓</div>
+        <h3 style="margin-bottom:10px">Hali sertifikat yo'q</h3>
+        <p style="color:var(--text-dim)">Birinchi sertifikat olish uchun kursni tugatib, testni topshiring!</p>
+        <button class="btn-primary" style="width:auto;padding:12px 30px;margin-top:20px" onclick="showPage('courses')">Kurslarni boshlash →</button>
+      </div>
+    `;
+    return;
+  }
+  document.getElementById('certificates-list').innerHTML = completed.map(cid => {
+    const c = DB.courses.find(x => x.id === cid);
+    const score = currentUser.completedQuizzes[cid] || '—';
+    return `
+      <div class="cert-container">
+        <div class="cert-seal">🏆</div>
+        <div class="cert-title">Sertifikat</div>
+        <div style="font-size:14px;color:var(--text-dim);letter-spacing:2px;margin-bottom:8px">TAQDIM ETILADI</div>
+        <div class="cert-name">${currentUser.name}</div>
+        <div class="cert-text">Quyidagi kursni muvaffaqiyatli yakunlaganlik uchun</div>
+        <div class="cert-course">${c.title}</div>
+        <div style="display:flex;justify-content:center;gap:40px;margin-bottom:20px">
+          <div style="text-align:center"><div style="font-size:22px;font-weight:800;color:var(--gold)">${score}%</div><div style="font-size:11px;color:var(--text-dim)">Test natijasi</div></div>
+          <div style="text-align:center"><div style="font-size:22px;font-weight:800;color:var(--gold)">${new Date().toLocaleDateString('uz-UZ')}</div><div style="font-size:11px;color:var(--text-dim)">Sana</div></div>
+        </div>
+        <div class="cert-footer">
+          <div class="cert-sig"><div class="cert-sig-line"></div><div class="cert-sig-name">Mital Academy<br>Rahbariyat</div></div>
+          <div style="text-align:center"><div style="font-size:35px">🎖️</div><div style="font-size:10px;color:var(--text-dim)">ID: CERT-${currentUser.id}-${cid}-2024</div></div>
+          <div class="cert-sig"><div class="cert-sig-line"></div><div class="cert-sig-name">Mentor<br>Imzosi</div></div>
+        </div>
+        <button class="btn-sm" style="margin-top:20px" onclick="showNotif('🖨️ Sertifikat chop etish uchun browser print funksiyasidan foydalaning (Ctrl+P)')">🖨️ Chop etish</button>
+      </div>
+    `;
+  }).join('');
+}
+
+// ============================================================
+// PROFILE
+// ============================================================
+function renderProfile() {
+  const u = currentUser;
+  const quizAvg = Object.values(u.completedQuizzes).length ?
+    Math.round(Object.values(u.completedQuizzes).reduce((a,b)=>a+b,0)/Object.values(u.completedQuizzes).length) : 0;
+  document.getElementById('profile-content').innerHTML = `
+    <div class="profile-hero">
+      <div class="profile-avatar-lg">${u.avatar}</div>
+      <div style="flex:1">
+        <h2>${u.name}</h2>
+        <p>${u.email} · ${u.phone}</p>
+        <div class="profile-tags">
+          <span class="tag gold">${u.role === 'admin' ? '👑 Admin' : '🧑 Agent'}</span>
+          <span class="tag">📅 ${u.joined}</span>
+          <span class="tag">🏆 ${u.points} ball</span>
+        </div>
+        <div class="profile-stats">
+          <div class="pstat"><div class="pstat-val">${u.completedCourses.length}</div><div class="pstat-label">Kurslar</div></div>
+          <div class="pstat"><div class="pstat-val">${Object.keys(u.completedQuizzes).length}</div><div class="pstat-label">Testlar</div></div>
+          <div class="pstat"><div class="pstat-val">${quizAvg}%</div><div class="pstat-label">O'rt. ball</div></div>
+          <div class="pstat"><div class="pstat-val">${u.points}</div><div class="pstat-label">Jami ball</div></div>
+        </div>
+      </div>
+      <button class="btn-sm" onclick="editProfile()">✏️ Tahrirlash</button>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="section-title" style="margin-bottom:15px">📚 Kurslar holati</div>
+        ${DB.courses.map(c => `
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+            <span style="font-size:22px">${c.icon}</span>
+            <div style="flex:1">
+              <div style="font-size:13px;font-weight:600">${c.title}</div>
+              <div class="progress-bar"><div class="progress-fill" style="width:${u.completedCourses.includes(c.id)?100:0}%"></div></div>
+            </div>
+            <span style="font-size:11px;color:${u.completedCourses.includes(c.id)?'var(--success)':'var(--text-dim)'}">${u.completedCourses.includes(c.id)?'✅ Tugat.':'Kutilm.'}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="card">
+        <div class="section-title" style="margin-bottom:15px">✏️ Test natijalari</div>
+        ${DB.quizzes.map(q => {
+          const score = u.completedQuizzes[q.id];
+          return `
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+              <span style="font-size:22px">${q.icon}</span>
+              <div style="flex:1">
+                <div style="font-size:13px;font-weight:600">${q.title}</div>
+                ${score ? `<div class="progress-bar"><div class="progress-fill" style="width:${score}%"></div></div>` : '<div style="font-size:11px;color:var(--text-dim)">Hali topshirilmagan</div>'}
+              </div>
+              ${score ? `<span style="font-size:14px;font-weight:800;color:${score>=q.passingScore?'var(--success)':'var(--danger)'}">${score}%</span>` : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function editProfile() {
+  document.getElementById('modal-title').textContent = '✏️ Profilni tahrirlash';
+  document.getElementById('modal-body').innerHTML = `
+    <div class="form-group"><label>Ism va familiya</label><input type="text" id="ep-name" value="${currentUser.name}"></div>
+    <div class="form-group"><label>Telefon</label><input type="text" id="ep-phone" value="${currentUser.phone}"></div>
+    <div class="form-group"><label>Yangi parol (ixtiyoriy)</label><input type="password" id="ep-pass" placeholder="O'zgartirmasangiz bo'sh qoldiring"></div>
+    <button class="btn-primary" style="margin-top:10px" onclick="saveProfile()">Saqlash</button>
+  `;
+  openModal();
+}
+
+function saveProfile() {
+  currentUser.name = document.getElementById('ep-name').value || currentUser.name;
+  currentUser.phone = document.getElementById('ep-phone').value || currentUser.phone;
+  const newPass = document.getElementById('ep-pass').value;
+  if (newPass) currentUser.pass = newPass;
+  currentUser.avatar = currentUser.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('header-username').textContent = currentUser.name;
+  document.getElementById('header-avatar').textContent = currentUser.avatar;
+  closeModal();
+  showNotif('✅ Profil yangilandi!');
+  renderProfile();
+}
+
+// ============================================================
+// PROGRESS
+// ============================================================
+function renderProgress() {
+  const u = currentUser;
+  document.getElementById('progress-content').innerHTML = `
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-icon">🔥</div><div class="stat-value">7</div><div class="stat-label">Kunlik streak</div></div>
+      <div class="stat-card"><div class="stat-icon">⏱</div><div class="stat-value">14.5</div><div class="stat-label">Soat o'qildi</div></div>
+      <div class="stat-card"><div class="stat-icon">📝</div><div class="stat-value">${Object.keys(u.completedQuizzes).length * 5}</div><div class="stat-label">Savollarga javob</div></div>
+      <div class="stat-card"><div class="stat-icon">🏆</div><div class="stat-value">${u.points}</div><div class="stat-label">Jami ball</div></div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <div class="section-title" style="margin-bottom:20px">📊 Haftalik faollik</div>
+      <div style="display:flex;align-items:flex-end;gap:8px;height:120px">
+        ${['Du','Se','Ch','Pa','Ju','Sh','Ya'].map((d,i) => {
+          const h = [40,75,55,90,65,80,50][i];
+          return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px">
+            <div style="flex:1;width:100%;background:var(--dark3);border-radius:4px;position:relative;overflow:hidden">
+              <div style="position:absolute;bottom:0;width:100%;height:${h}%;background:linear-gradient(180deg,var(--gold),var(--gold-dark));border-radius:4px;transition:height 0.5s"></div>
+            </div>
+            <div style="font-size:10px;color:var(--text-dim)">${d}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:20px">
+      <div class="card">
+        <div class="section-title" style="margin-bottom:15px">🎯 Maqsadlar</div>
+        ${[
+          {label:'Barcha kurslarni tugatish', curr:u.completedCourses.length, total:DB.courses.length},
+          {label:'Barcha testlardan o\'tish', curr:Object.keys(u.completedQuizzes).length, total:DB.quizzes.length},
+          {label:'1000 ball to\'plash', curr:Math.min(u.points,1000), total:1000},
+          {label:'Top 3 reytingga kirish', curr:1, total:1},
+        ].map(g => `
+          <div style="margin-bottom:15px">
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
+              <span>${g.label}</span>
+              <span style="color:var(--gold)">${g.curr}/${g.total}</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100,Math.round(g.curr/g.total*100))}%"></div></div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="card">
+        <div class="section-title" style="margin-bottom:15px">🏅 Yutuqlar</div>
+        ${[
+          {icon:'🎯', name:'Birinchi qadam', desc:'Birinchi kursni tugating', done: u.completedCourses.length >= 1},
+          {icon:'🔥', name:'O\'t tutar', desc:'3 kun ketma-ket o\'qing', done: true},
+          {icon:'🏆', name:'Champion', desc:'Testda 90%+ oling', done: Object.values(u.completedQuizzes).some(s=>s>=90)},
+          {icon:'📚', name:'Bilim xazinasi', desc:'Barcha kurslarni tugating', done: u.completedCourses.length >= DB.courses.length},
+        ].map(a => `
+          <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;opacity:${a.done?1:0.4}">
+            <div style="font-size:26px">${a.icon}</div>
+            <div>
+              <div style="font-size:13px;font-weight:600">${a.name} ${a.done?'✓':''}</div>
+              <div style="font-size:11px;color:var(--text-dim)">${a.desc}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================
+// ADMIN
+// ============================================================
+function renderAdmin() {
+  switchAdminTab(adminTab);
+}
+
+function switchAdminTab(tab) {
+  adminTab = tab;
+  document.querySelectorAll('.admin-tab').forEach((el,i) => {
+    el.classList.toggle('active', ['users','courses','quizzes','stats','settings'][i] === tab);
+  });
+  const content = document.getElementById('admin-content');
+  switch(tab) {
+    case 'users': renderAdminUsers(content); break;
+    case 'courses': renderAdminCourses(content); break;
+    case 'quizzes': renderAdminQuizzes(content); break;
+    case 'stats': renderAdminStats(content); break;
+    case 'settings': renderAdminSettings(content); break;
+  }
+}
+
+function renderAdminUsers(c) {
+  c.innerHTML = `
+    <div class="section-header">
+      <div class="section-title">👥 Agentlar ro'yxati</div>
+      <button class="btn-sm" onclick="addUserModal()">+ Yangi agent qo'shish</button>
+    </div>
+    <div style="background:var(--dark2);border-radius:16px;overflow:auto;border:1px solid rgba(255,255,255,0.06)">
+      <table class="data-table">
+        <thead><tr><th>Agent</th><th>Email</th><th>Kurslar</th><th>Ball</th><th>Status</th><th>Amallar</th></tr></thead>
+        <tbody>
+          ${DB.users.map(u => `
+            <tr>
+              <td><div style="display:flex;align-items:center;gap:10px">
+                <div class="user-avatar" style="width:32px;height:32px;font-size:12px">${u.avatar}</div>
+                <div><div style="font-weight:600">${u.name}</div><div style="font-size:11px;color:var(--text-dim)">${u.role}</div></div>
+              </div></td>
+              <td>${u.email}</td>
+              <td>${u.completedCourses.length}/${DB.courses.length}</td>
+              <td><strong style="color:var(--gold)">${u.points}</strong></td>
+              <td><span class="status-badge status-active">● Faol</span></td>
+              <td><div style="display:flex;gap:6px">
+                <button class="btn-sm" onclick="editUserModal(${u.id})" style="padding:5px 10px;font-size:11px">✏️</button>
+                ${u.id !== currentUser.id ? `<button class="btn-danger btn-sm" onclick="deleteUser(${u.id})" style="padding:5px 10px;font-size:11px">🗑️</button>` : ''}
+              </div></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function addUserModal() {
+  document.getElementById('modal-title').textContent = '+ Yangi agent qo\'shish';
+  document.getElementById('modal-body').innerHTML = `
+    <div class="form-row">
+      <div class="form-group"><label>Ism</label><input type="text" id="nu-fname" placeholder="Ism"></div>
+      <div class="form-group"><label>Familiya</label><input type="text" id="nu-lname" placeholder="Familiya"></div>
+    </div>
+    <div class="form-group"><label>Email</label><input type="email" id="nu-email" placeholder="email@mital.uz"></div>
+    <div class="form-group"><label>Parol</label><input type="password" id="nu-pass" placeholder="Parol"></div>
+    <div class="form-group"><label>Telefon</label><input type="tel" id="nu-phone" placeholder="+998"></div>
+    <div class="form-group"><label>Rol</label>
+      <select id="nu-role"><option value="agent">Agent</option><option value="admin">Admin</option></select>
+    </div>
+    <button class="btn-primary" style="margin-top:10px" onclick="saveNewUser()">Qo'shish</button>
+  `;
+  openModal();
+}
+
+function saveNewUser() {
+  const fn = document.getElementById('nu-fname').value;
+  const ln = document.getElementById('nu-lname').value;
+  const email = document.getElementById('nu-email').value;
+  const pass = document.getElementById('nu-pass').value;
+  const phone = document.getElementById('nu-phone').value;
+  const role = document.getElementById('nu-role').value;
+  if (!fn||!ln||!email||!pass) { showNotif('❌ Barcha maydonlarni to\'ldiring!'); return; }
+  DB.users.push({ id:DB.users.length+1, email, pass, name:fn+' '+ln, role, phone, avatar:(fn[0]+ln[0]).toUpperCase(), points:0, joined:new Date().toISOString().split('T')[0], completedCourses:[], completedQuizzes:{} });
+  closeModal();
+  showNotif('✅ Yangi agent qo\'shildi!');
+  renderAdmin();
+}
+
+function editUserModal(id) {
+  const u = DB.users.find(x => x.id === id);
+  document.getElementById('modal-title').textContent = '✏️ Agent tahrirlash';
+  document.getElementById('modal-body').innerHTML = `
+    <div class="form-group"><label>Ism va familiya</label><input type="text" id="eu-name" value="${u.name}"></div>
+    <div class="form-group"><label>Email</label><input type="email" id="eu-email" value="${u.email}"></div>
+    <div class="form-group"><label>Telefon</label><input type="tel" id="eu-phone" value="${u.phone}"></div>
+    <div class="form-group"><label>Ball (qo'lda kiritish)</label><input type="number" id="eu-points" value="${u.points}"></div>
+    <div class="form-group"><label>Rol</label>
+      <select id="eu-role"><option value="agent" ${u.role==='agent'?'selected':''}>Agent</option><option value="admin" ${u.role==='admin'?'selected':''}>Admin</option></select>
+    </div>
+    <button class="btn-primary" style="margin-top:10px" onclick="saveEditUser(${id})">Saqlash</button>
+  `;
+  openModal();
+}
+
+function saveEditUser(id) {
+  const u = DB.users.find(x => x.id === id);
+  u.name = document.getElementById('eu-name').value || u.name;
+  u.email = document.getElementById('eu-email').value || u.email;
+  u.phone = document.getElementById('eu-phone').value || u.phone;
+  u.points = parseInt(document.getElementById('eu-points').value) || u.points;
+  u.role = document.getElementById('eu-role').value;
+  u.avatar = u.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  closeModal();
+  showNotif('✅ Agent yangilandi!');
+  renderAdmin();
+}
+
+function deleteUser(id) {
+  if (confirm('Haqiqatan ham o\'chirmoqchimisiz?')) {
+    DB.users.splice(DB.users.findIndex(u => u.id === id), 1);
+    showNotif('🗑️ Agent o\'chirildi!');
+    renderAdmin();
+  }
+}
+
+function renderAdminCourses(c) {
+  c.innerHTML = `
+    <div class="section-header">
+      <div class="section-title">📚 Kurslarni boshqarish</div>
+      <button class="btn-sm" onclick="addCourseModal()">+ Yangi kurs qo'shish</button>
+    </div>
+    ${DB.courses.map(course => `
+      <div class="card" style="margin-bottom:15px">
+        <div style="display:flex;align-items:center;gap:15px">
+          <div style="font-size:40px">${course.icon}</div>
+          <div style="flex:1">
+            <h3 style="margin-bottom:5px">${course.title}</h3>
+            <p style="color:var(--text-dim);font-size:13px">${course.desc}</p>
+            <div style="display:flex;gap:15px;margin-top:8px">
+              <span class="tag">${course.lessons.length} dars</span>
+              <span class="tag">⭐ ${course.rating}</span>
+              <span class="tag">👥 ${course.students}</span>
+              <span class="tag gold">${course.category}</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn-sm" onclick="editCourseModal(${course.id})">✏️ Tahrirlash</button>
+            <button class="btn-sm btn-danger" onclick="deleteCourse(${course.id})">🗑️ O'chirish</button>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:10px">📋 Darslar:</div>
+        ${course.lessons.map((l,i) => `
+          <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04)">
+            <span style="color:var(--gold);font-size:13px;font-weight:700">${i+1}.</span>
+            <span style="flex:1;font-size:13px">${l.title}</span>
+            <span class="tag">${l.dur}</span>
+            <span class="tag">${l.type==='video'?'🎥':'📄'}</span>
+          </div>
+        `).join('')}
+        <button class="btn-sm" style="margin-top:12px" onclick="addLessonModal(${course.id})">+ Dars qo'shish</button>
+      </div>
+    `).join('')}
+  `;
+}
+
+function addCourseModal() {
+  document.getElementById('modal-title').textContent = '+ Yangi kurs qo\'shish';
+  document.getElementById('modal-body').innerHTML = `
+    <div class="form-group"><label>Kurs nomi</label><input type="text" id="nc-title" placeholder="Masalan: Savdo Asoslari"></div>
+    <div class="form-group"><label>Emoji (icon)</label><input type="text" id="nc-icon" placeholder="🎯" maxlength="2"></div>
+    <div class="form-group"><label>Tavsif</label><textarea id="nc-desc" rows="3" placeholder="Kurs haqida qisqacha..."></textarea></div>
+    <div class="form-row">
+      <div class="form-group"><label>Kategoriya</label>
+        <select id="nc-cat"><option value="sales">Sotish</option><option value="psychology">Psixologiya</option><option value="marketing">Marketing</option><option value="management">Menejment</option></select>
+      </div>
+      <div class="form-group"><label>Daraja</label>
+        <select id="nc-badge"><option>Boshlang'ich</option><option>O'rta</option><option>Ilg'or</option><option>Muhim</option></select>
+      </div>
+    </div>
+    <button class="btn-primary" style="margin-top:10px" onclick="saveNewCourse()">Kurs qo'shish</button>
+  `;
+  openModal();
+}
+
+function saveNewCourse() {
+  const title = document.getElementById('nc-title').value;
+  const icon = document.getElementById('nc-icon').value || '📚';
+  const desc = document.getElementById('nc-desc').value;
+  const cat = document.getElementById('nc-cat').value;
+  const badge = document.getElementById('nc-badge').value;
+  if (!title||!desc) { showNotif('❌ Majburiy maydonlarni to\'ldiring!'); return; }
+  DB.courses.push({ id:DB.courses.length+1, title, icon, desc, category:cat, badge, lessons:[], rating:0, students:0, duration:'0 daqiqa' });
+  closeModal();
+  showNotif('✅ Yangi kurs qo\'shildi!');
+  renderAdmin();
+}
+
+function editCourseModal(id) {
+  const c = DB.courses.find(x=>x.id===id);
+  document.getElementById('modal-title').textContent = '✏️ Kursni tahrirlash';
+  document.getElementById('modal-body').innerHTML = `
+    <div class="form-group"><label>Kurs nomi</label><input type="text" id="ec-title" value="${c.title}"></div>
+    <div class="form-group"><label>Emoji</label><input type="text" id="ec-icon" value="${c.icon}" maxlength="2"></div>
+    <div class="form-group"><label>Tavsif</label><textarea id="ec-desc" rows="3">${c.desc}</textarea></div>
+    <div class="form-row">
+      <div class="form-group"><label>Kategoriya</label>
+        <select id="ec-cat">
+          ${['sales','psychology','marketing','management'].map(o=>`<option value="${o}" ${c.category===o?'selected':''}>${o}</option>`).join('')}
+        </select>
+      </div>
+      <div class="form-group"><label>Daraja</label>
+        <select id="ec-badge">
+          ${["Boshlang'ich","O'rta","Ilg'or","Muhim"].map(o=>`<option ${c.badge===o?'selected':''}>${o}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <button class="btn-primary" style="margin-top:10px" onclick="saveEditCourse(${id})">Saqlash</button>
+  `;
+  openModal();
+}
+
+function saveEditCourse(id) {
+  const c = DB.courses.find(x=>x.id===id);
+  c.title = document.getElementById('ec-title').value || c.title;
+  c.icon = document.getElementById('ec-icon').value || c.icon;
+  c.desc = document.getElementById('ec-desc').value || c.desc;
+  c.category = document.getElementById('ec-cat').value;
+  c.badge = document.getElementById('ec-badge').value;
+  closeModal();
+  showNotif('✅ Kurs yangilandi!');
+  renderAdmin();
+}
+
+function deleteCourse(id) {
+  if (confirm('Kursni o\'chirishni tasdiqlaysizmi?')) {
+    DB.courses.splice(DB.courses.findIndex(c=>c.id===id),1);
+    showNotif('🗑️ Kurs o\'chirildi!');
+    renderAdmin();
+  }
+}
+
+function addLessonModal(courseId) {
+  document.getElementById('modal-title').textContent = '+ Yangi dars qo\'shish';
+  document.getElementById('modal-body').innerHTML = `
+    <div class="form-group"><label>Dars nomi</label><input type="text" id="nl-title" placeholder="Dars nomi"></div>
+    <div class="form-row">
+      <div class="form-group"><label>Davomiyligi</label><input type="text" id="nl-dur" placeholder="20 daqiqa"></div>
+      <div class="form-group"><label>Turi</label>
+        <select id="nl-type"><option value="video">🎥 Video</option><option value="text">📄 Matn</option></select>
+      </div>
+    </div>
+    <div class="form-group"><label>Video havolasi (YouTube embed)</label><input type="text" id="nl-video" placeholder="https://www.youtube.com/embed/..."></div>
+    <div class="form-group"><label>Kontent / Tavsif</label><textarea id="nl-content" rows="4" placeholder="Dars haqida batafsil..."></textarea></div>
+    <button class="btn-primary" style="margin-top:10px" onclick="saveNewLesson(${courseId})">Dars qo'shish</button>
+  `;
+  openModal();
+}
+
+function saveNewLesson(courseId) {
+  const course = DB.courses.find(c=>c.id===courseId);
+  const title = document.getElementById('nl-title').value;
+  const dur = document.getElementById('nl-dur').value || '15 daqiqa';
+  const type = document.getElementById('nl-type').value;
+  const video = document.getElementById('nl-video').value;
+  const content = document.getElementById('nl-content').value;
+  if (!title) { showNotif('❌ Dars nomini kiriting!'); return; }
+  course.lessons.push({ id: course.lessons.length+1, title, dur, type, video, content });
+  closeModal();
+  showNotif('✅ Dars qo\'shildi!');
+  renderAdmin();
+}
+
+function renderAdminQuizzes(c) {
+  c.innerHTML = `
+    <div class="section-header">
+      <div class="section-title">✏️ Testlarni boshqarish</div>
+      <button class="btn-sm" onclick="addQuizModal()">+ Yangi test qo'shish</button>
+    </div>
+    ${DB.quizzes.map(q => `
+      <div class="card" style="margin-bottom:15px">
+        <div style="display:flex;align-items:center;gap:15px;margin-bottom:15px">
+          <div style="font-size:40px">${q.icon}</div>
+          <div style="flex:1">
+            <h3>${q.title}</h3>
+            <p style="color:var(--text-dim);font-size:13px">${q.desc}</p>
+            <div style="display:flex;gap:10px;margin-top:8px">
+              <span class="tag">❓ ${q.questions.length} savol</span>
+              <span class="tag">⏱ ${Math.floor(q.timeLimit/60)} daqiqa</span>
+              <span class="tag gold">O'tish: ${q.passingScore}%</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn-sm" onclick="addQuestionModal(${q.id})">+ Savol qo'shish</button>
+            <button class="btn-sm btn-danger" onclick="deleteQuiz(${q.id})">🗑️</button>
+          </div>
+        </div>
+        <div class="divider"></div>
+        ${q.questions.map((qu,i) => `
+          <div style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.04)">
+            <div style="font-size:13px;font-weight:600;margin-bottom:6px">${i+1}. ${qu.q}</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              ${qu.opts.map((o,j) => `<span class="tag ${j===qu.correct?'gold':''}">${'ABCD'[j]}. ${o}</span>`).join('')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `).join('')}
+  `;
+}
+
+function addQuizModal() {
+  document.getElementById('modal-title').textContent = '+ Yangi test yaratish';
+  document.getElementById('modal-body').innerHTML = `
+    <div class="form-group"><label>Test nomi</label><input type="text" id="nq-title" placeholder="Test nomi"></div>
+    <div class="form-group"><label>Tavsif</label><input type="text" id="nq-desc" placeholder="Test haqida..."></div>
+    <div class="form-group"><label>Emoji</label><input type="text" id="nq-icon" placeholder="✏️" maxlength="2"></div>
+    <div class="form-row">
+      <div class="form-group"><label>Vaqt (soniya)</label><input type="number" id="nq-time" value="600"></div>
+      <div class="form-group"><label>O'tish bali (%)</label><input type="number" id="nq-pass" value="70"></div>
+    </div>
+    <button class="btn-primary" style="margin-top:10px" onclick="saveNewQuiz()">Test qo'shish</button>
+  `;
+  openModal();
+}
+
+function saveNewQuiz() {
+  const title = document.getElementById('nq-title').value;
+  const desc = document.getElementById('nq-desc').value;
+  const icon = document.getElementById('nq-icon').value || '✏️';
+  const timeLimit = parseInt(document.getElementById('nq-time').value) || 600;
+  const passingScore = parseInt(document.getElementById('nq-pass').value) || 70;
+  if (!title) { showNotif('❌ Test nomini kiriting!'); return; }
+  DB.quizzes.push({ id:DB.quizzes.length+1, title, desc, icon, courseId:null, timeLimit, passingScore, questions:[] });
+  closeModal();
+  showNotif('✅ Yangi test qo\'shildi!');
+  renderAdmin();
+}
+
+function addQuestionModal(quizId) {
+  document.getElementById('modal-title').textContent = '+ Savol qo\'shish';
+  document.getElementById('modal-body').innerHTML = `
+    <div class="form-group"><label>Savol</label><textarea id="aq-q" rows="3" placeholder="Savol matni..."></textarea></div>
+    <div class="form-group"><label>A variant</label><input type="text" id="aq-a" placeholder="Variant A"></div>
+    <div class="form-group"><label>B variant</label><input type="text" id="aq-b" placeholder="Variant B"></div>
+    <div class="form-group"><label>C variant</label><input type="text" id="aq-c" placeholder="Variant C"></div>
+    <div class="form-group"><label>D variant</label><input type="text" id="aq-d" placeholder="Variant D"></div>
+    <div class="form-group"><label>To'g'ri javob</label>
+      <select id="aq-correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+    </div>
+    <button class="btn-primary" style="margin-top:10px" onclick="saveNewQuestion(${quizId})">Savol qo'shish</button>
+  `;
+  openModal();
+}
+
+function saveNewQuestion(quizId) {
+  const q = document.getElementById('aq-q').value;
+  const a = document.getElementById('aq-a').value;
+  const b = document.getElementById('aq-b').value;
+  const c = document.getElementById('aq-c').value;
+  const d = document.getElementById('aq-d').value;
+  const correct = parseInt(document.getElementById('aq-correct').value);
+  if (!q||!a||!b||!c||!d) { showNotif('❌ Barcha maydonlarni to\'ldiring!'); return; }
+  DB.quizzes.find(x=>x.id===quizId).questions.push({ q, opts:[a,b,c,d], correct });
+  closeModal();
+  showNotif('✅ Savol qo\'shildi!');
+  renderAdmin();
+}
+
+function deleteQuiz(id) {
+  if (confirm('Testni o\'chirmoqchimisiz?')) {
+    DB.quizzes.splice(DB.quizzes.findIndex(q=>q.id===id),1);
+    showNotif('🗑️ Test o\'chirildi!');
+    renderAdmin();
+  }
+}
+
+function renderAdminStats(c) {
+  const totalUsers = DB.users.length;
+  const totalPoints = DB.users.reduce((s,u)=>s+u.points,0);
+  const avgComplete = Math.round(DB.users.reduce((s,u)=>s+u.completedCourses.length,0)/totalUsers);
+  c.innerHTML = `
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-value">${totalUsers}</div><div class="stat-label">Jami agentlar</div></div>
+      <div class="stat-card"><div class="stat-icon">📚</div><div class="stat-value">${DB.courses.length}</div><div class="stat-label">Jami kurslar</div></div>
+      <div class="stat-card"><div class="stat-icon">✏️</div><div class="stat-value">${DB.quizzes.length}</div><div class="stat-label">Jami testlar</div></div>
+      <div class="stat-card"><div class="stat-icon">🏆</div><div class="stat-value">${totalPoints}</div><div class="stat-label">Jami ball</div></div>
+    </div>
+    <div class="grid-2" style="margin-top:20px">
+      <div class="card">
+        <div class="section-title" style="margin-bottom:15px">📊 Kurslar bo'yicha statistika</div>
+        ${DB.courses.map(course => {
+          const completed = DB.users.filter(u => u.completedCourses.includes(course.id)).length;
+          const pct = Math.round(completed/totalUsers*100);
+          return `
+            <div style="margin-bottom:15px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+                <span style="font-size:13px">${course.icon} ${course.title}</span>
+                <span style="font-size:13px;color:var(--gold)">${completed}/${totalUsers}</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+      <div class="card">
+        <div class="section-title" style="margin-bottom:15px">🎯 Test natijalari</div>
+        ${DB.quizzes.map(quiz => {
+          const scores = DB.users.map(u=>u.completedQuizzes[quiz.id]).filter(Boolean);
+          const avg = scores.length ? Math.round(scores.reduce((a,b)=>a+b,0)/scores.length) : 0;
+          return `
+            <div style="display:flex;gap:12px;align-items:center;margin-bottom:15px">
+              <span style="font-size:22px">${quiz.icon}</span>
+              <div style="flex:1">
+                <div style="font-size:13px;font-weight:600">${quiz.title}</div>
+                <div style="font-size:11px;color:var(--text-dim)">${scores.length} kishi topshirdi · O'rt: ${avg}%</div>
+                <div class="progress-bar"><div class="progress-fill" style="width:${avg}%"></div></div>
+              </div>
+              <span style="font-weight:800;color:var(--gold)">${avg}%</span>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderAdminSettings(c) {
+  c.innerHTML = `
+    <div class="form-section">
+      <div class="form-section-title">🏢 Platforma sozlamalari</div>
+      <div class="form-row">
+        <div class="form-group"><label>Platforma nomi</label><input type="text" value="MITAL Online Sales Academy"></div>
+        <div class="form-group"><label>Telegram kanal</label><input type="text" value="@MITAL_ONLINE_SALES_ACADEMY"></div>
+      </div>
+      <div class="form-group"><label>Xush kelibsiz matni</label><textarea rows="2">Xush kelibsiz! Bugun ham yangi bilim oling!</textarea></div>
+      <button class="btn-sm" style="margin-top:10px" onclick="showNotif('✅ Sozlamalar saqlandi!')">Saqlash</button>
+    </div>
+    <div class="form-section">
+      <div class="form-section-title">📢 E'lonlar</div>
+      <div class="form-group"><label>E'lon sarlavhasi</label><input type="text" placeholder="E'lon sarlavhasi..."></div>
+      <div class="form-group"><label>E'lon matni</label><textarea rows="3" placeholder="E'lon matni..."></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label>Icon (emoji)</label><input type="text" placeholder="📢" maxlength="2"></div>
+        <div></div>
+      </div>
+      <button class="btn-sm" onclick="showNotif('✅ E\'lon joylashtirildi!')">E'lon qo'shish</button>
+    </div>
+    <div class="form-section">
+      <div class="form-section-title">📁 Media fayllar</div>
+      <div class="file-upload" onclick="showNotif('📁 Fayl yuklash funksiyasi ishlamоqda...')">
+        <div class="upload-icon">📤</div>
+        <p>Fayl yuklash uchun bosing yoki <span>bu yerga tashlang</span></p>
+        <p style="font-size:11px;margin-top:5px">JPG, PNG, MP4, PDF qabul qilinadi</p>
+      </div>
+    </div>
+    <div class="form-section">
+      <div class="form-section-title">🔔 Xabarnomalar</div>
+      ${[['📧','Email xabarnomalar','Yangi kurs va testlar haqida email yuborish'],
+         ['📱','Telegram bot','Telegram orqali xabarnomalar'],
+         ['🔔','Push xabarlar','Brauzer push xabarlari']].map(([icon,title,desc]) => `
+        <div style="display:flex;align-items:center;gap:15px;margin-bottom:15px">
+          <span style="font-size:24px">${icon}</span>
+          <div style="flex:1">
+            <div style="font-size:14px;font-weight:600">${title}</div>
+            <div style="font-size:12px;color:var(--text-dim)">${desc}</div>
+          </div>
+          <div style="width:44px;height:24px;background:var(--success);border-radius:12px;cursor:pointer;position:relative" onclick="this.style.background=this.style.background===''||this.style.background==='rgb(39, 174, 96)'?'var(--dark3)':'var(--success)'">
+            <div style="position:absolute;width:18px;height:18px;background:white;border-radius:50%;top:3px;left:3px;transition:all 0.3s"></div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+// ============================================================
+// MODAL
+// ============================================================
+function openModal() { document.getElementById('modal').classList.remove('hidden'); }
+function closeModal() { document.getElementById('modal').classList.add('hidden'); }
+
+// ============================================================
+// NOTIFICATION
+// ============================================================
+function showNotif(msg) {
+  const old = document.querySelector('.notif');
+  if (old) old.remove();
+  const el = document.createElement('div');
+  el.className = 'notif';
+  el.innerHTML = `<span style="font-size:20px">${msg.split(' ')[0]}</span><span style="font-size:13px">${msg.slice(msg.indexOf(' ')+1)}</span>`;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 3000);
+}
+
+// ============================================================
+// CONFETTI
+// ============================================================
+function launchConfetti() {
+  const colors = ['#D4A017','#F5C842','#4A90E2','#27AE60','#E74C3C'];
+  for (let i = 0; i < 60; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.cssText = `left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};animation-delay:${Math.random()*2}s;animation-duration:${2+Math.random()*2}s;border-radius:${Math.random()>0.5?'50%':'2px'}`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 5000);
+  }
+}
+
+// ============================================================
+// KEYBOARD NAV
+// ============================================================
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('auth-screen').style.display !== 'none') {
+    if (document.getElementById('login-form').classList.contains('hidden') === false) doLogin();
+  }
+  if (e.key === 'Escape') closeModal();
+});
+</script>
+</body>
+</html>
